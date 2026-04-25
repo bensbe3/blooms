@@ -1,0 +1,7 @@
+/* entry point — pull global styles */
+@import './styles/global.css';
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+}

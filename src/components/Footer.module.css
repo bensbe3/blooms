@@ -1,0 +1,165 @@
+@import '../styles/variables.css';
+
+.footer {
+  background: var(--ink);
+  border-top: 4px solid var(--spot);
+  position: relative;
+  overflow: hidden;
+}
+
+.dots { display: none; }
+
+/* ═══════════════════════════════════════
+   TOP — brand + info
+═══════════════════════════════════════ */
+.top {
+  position: relative; z-index: 2;
+  padding: clamp(32px, 6vw, 56px) var(--pad);
+  display: flex; justify-content: space-between;
+  align-items: flex-start; flex-wrap: wrap; gap: 28px;
+}
+
+/* brand */
+.brand {
+  position: relative;
+}
+.brandMain {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(64px, 14vw, 140px);
+  line-height: .82; color: #fff; letter-spacing: -.01em;
+  display: block;
+}
+.brandGhost { display: none; }
+.brandTag {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(10px, 1.5vw, 13px); letter-spacing: .2em;
+  text-transform: uppercase; color: var(--spot);
+  margin-top: 4px;
+}
+
+/* info grid */
+.infoGrid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px;
+  max-width: 380px;
+}
+@media (max-width: 600px) {
+  .infoGrid { grid-template-columns: 1fr; gap: 10px; max-width: none; }
+}
+
+.infoBlock { display: flex; flex-direction: column; gap: 2px; }
+.infoLabel {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(8px, 1.2vw, 9px); letter-spacing: .2em;
+  text-transform: uppercase; color: #aaa; font-weight: 700;
+}
+.infoValue {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(16px, 2.5vw, 22px); color: #fff;
+  letter-spacing: .04em; line-height: 1.15;
+}
+
+/* ═══════════════════════════════════════
+   MIDDLE — features + CTA
+═══════════════════════════════════════ */
+.middle {
+  position: relative; z-index: 2;
+  padding: clamp(20px, 3vw, 32px) var(--pad);
+  border-top: 1px solid rgba(255,255,255,.08);
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 16px;
+}
+
+.feats {
+  display: flex; flex-wrap: wrap; gap: 6px 16px;
+}
+.feat {
+  font-size: clamp(10px, 1.4vw, 12px); letter-spacing: .06em;
+  color: #aaa;
+}
+
+.cta {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(16px, 2.5vw, 20px); letter-spacing: .1em;
+  background: var(--spot); color: var(--ink);
+  padding: 10px 22px; text-decoration: none;
+  box-shadow: 4px 4px 0 rgba(0,0,0,.3);
+  transition: transform .15s, box-shadow .15s;
+  flex-shrink: 0;
+}
+.cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgba(0,0,0,.3);
+}
+
+/* ═══════════════════════════════════════
+   FUN LINE
+═══════════════════════════════════════ */
+.funLine {
+  position: relative; z-index: 2; text-align: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(16px, 3vw, 28px); letter-spacing: .1em;
+  color: #fff;
+  padding: clamp(18px, 3vw, 28px) var(--pad);
+  border-top: 1px solid rgba(255,255,255,.08);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+/* ═══════════════════════════════════════
+   BOTTOM BAR — copyright + BENSBE3
+═══════════════════════════════════════ */
+.bottom {
+  position: relative; z-index: 2;
+  text-align: center;
+  padding: clamp(16px, 2.5vw, 22px) var(--pad);
+}
+
+.copy {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(9px, 1.3vw, 11px); letter-spacing: .1em;
+  color: #888;
+}
+
+/* ── BENSBE3 CREDIT — artistic signature centered ── */
+.creditBlock {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 6px;
+  padding: clamp(20px, 3vw, 32px) var(--pad) clamp(24px, 4vw, 36px);
+}
+
+.creditRule {
+  width: 40px; height: 1px;
+  background: rgba(255,255,255,.12);
+  margin-bottom: 6px;
+}
+
+.creditLabel {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(8px, 1.1vw, 10px); letter-spacing: .18em;
+  font-style: italic;
+  color: rgba(255,255,255,.25);
+}
+
+/* Unified name */
+.creditName {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(13px, 1.8vw, 16px);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: .18em;
+  color: rgba(255,255,255,.5);
+  cursor: default;
+  transition: color .25s;
+}
+
+.creditName:hover { color: var(--spot); }
+
+/* ── MOBILE ── */
+@media (max-width: 600px) {
+  .top { padding: 24px var(--pad); gap: 18px; }
+  .brandMain { font-size: clamp(48px, 16vw, 80px); }
+  .middle { padding: 16px var(--pad); }
+  .funLine { font-size: clamp(13px, 4vw, 20px); padding: 14px var(--pad); }
+  .bottom { padding: 14px var(--pad); }
+}

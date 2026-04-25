@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"C:\\\\Users\\\\Moham\\\\Downloads\\\\Bloom\" /s /b)",
+      "Bash(cmd.exe /c \"copy \"\"C:\\\\Users\\\\Moham\\\\Downloads\\\\final video loop.mp4\"\" \"\"C:\\\\Users\\\\Moham\\\\Downloads\\\\Bloom\\\\public\\\\hero.mp4\"\"\")",
+      "Bash(cmd.exe /c \"dir \"\"C:\\\\Users\\\\Moham\\\\Downloads\\\\Bloom\\\\public\"\"\")",
+      "Bash(powershell.exe -Command \"Copy-Item ''C:\\\\Users\\\\Moham\\\\Downloads\\\\final video loop.mp4'' ''C:\\\\Users\\\\Moham\\\\Downloads\\\\Bloom\\\\public\\\\hero.mp4'' -Force; if \\(Test-Path ''C:\\\\Users\\\\Moham\\\\Downloads\\\\Bloom\\\\public\\\\hero.mp4''\\) { ''SUCCESS: hero.mp4 copied'' } else { ''FAILED: file not found'' }\")",
+      "Bash(powershell.exe -Command \"\\(Get-Item ''C:\\\\Users\\\\Moham\\\\Downloads\\\\Bloom\\\\public\\\\hero.mp4''\\).Length / 1MB\")",
+      "Bash(npm run:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(gh run:*)",
+      "Bash(where gh:*)",
+      "mcp__Claude_Preview__preview_start"
+    ]
+  }
+}

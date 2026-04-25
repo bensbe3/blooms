@@ -1,0 +1,13 @@
+:root {
+  --paper:   #FAFAF5;
+  --ink:     #111111;
+  --spot:    #BDFF00;
+  --spot-dk: #9ADB00;
+  --err:     #FF4433;
+
+  --text:    #EEEEEE;
+  --text-dim: #999999;
+
+  --pad: clamp(18px, 5vw, 48px);
+  --radius: 0px;
+}

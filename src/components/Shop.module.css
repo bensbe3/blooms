@@ -1,0 +1,435 @@
+@import '../styles/variables.css';
+
+.shop {
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+  padding-bottom: clamp(40px, 6vw, 60px);
+}
+
+/* ── HEAD ── */
+.head {
+  position: relative;
+  z-index: 2;
+  background: var(--ink);
+  padding: clamp(36px, 6vw, 60px) var(--pad);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  overflow: hidden;
+}
+
+.title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(56px, 12vw, 158px);
+  line-height: .82;
+  color: #fff;
+  letter-spacing: -.015em;
+  position: relative;
+  z-index: 2;
+}
+
+/* riso ghost behind title */
+.titleGhost {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(56px, 12vw, 158px);
+  line-height: .82;
+  letter-spacing: -.015em;
+  color: var(--spot);
+  opacity: .18;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.headSub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(10px, 1.5vw, 13px);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--spot);
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.countdownLabel {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(9px, 1.4vw, 11px);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #aaa;
+}
+
+.countdownDate {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(28px, 5vw, 52px);
+  background: var(--spot);
+  color: var(--ink);
+  padding: 4px 16px;
+  letter-spacing: .06em;
+  box-shadow: 6px 6px 0 rgba(0,0,0,.4);
+  transform: rotate(-1.5deg);
+}
+
+/* ── SCARCITY BANNER ── */
+.scarcity {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px var(--pad);
+  background: var(--err);
+  color: #fff;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(10px, 1.5vw, 12px);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.scarcityDot {
+  font-size: 8px;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ── TICKET GRID ── */
+.grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0;
+  padding: 0 var(--pad);
+  margin-top: clamp(28px, 5vw, 44px);
+}
+
+/* ── TICKET CARD ── */
+.card {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  padding: clamp(24px, 4vw, 36px) clamp(20px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+/* risograph misprint accent on each card */
+.cardMisprint {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  background: var(--spot);
+  opacity: .08;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════
+   LOCKED CARDS
+══════════════════════════════════════ */
+.cardLocked {
+  pointer-events: none;
+  position: relative;
+}
+.cardLocked:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.lockedOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lockedStripes {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    rgba(17,17,17,.06) 8px,
+    rgba(17,17,17,.06) 10px
+  );
+}
+
+.lockedContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: var(--ink);
+  padding: 14px 28px;
+  transform: rotate(-3deg);
+  box-shadow: 6px 6px 0 var(--spot);
+}
+
+.lockedIcon {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1;
+  filter: grayscale(0);
+}
+
+.lockedText {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(14px, 2.2vw, 20px);
+  letter-spacing: .18em;
+  color: #fff;
+}
+
+.cardLocked .cardName,
+.cardLocked .cardDesc,
+.cardLocked .cardTag,
+.cardLocked .cardPrice {
+  opacity: .2;
+}
+
+/* ══════════════════════════════════════
+   HOT CARD (active for purchase)
+══════════════════════════════════════ */
+.cardHot {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--spot);
+  border-width: 3px;
+}
+
+.cardHot .cardMisprint {
+  background: var(--spot);
+  opacity: .12;
+}
+
+.cardHot .cardTag { background: var(--spot); color: var(--ink); }
+.cardHot .cardName { color: #fff; }
+.cardHot .cardDesc { color: #aaa; }
+.cardHot .priceNum { color: var(--spot); }
+.cardHot .priceGhost { color: var(--err); opacity: .2; }
+.cardHot .priceCur { color: #ccc; }
+.cardHot .qtyBtn {
+  border-color: var(--spot);
+  color: var(--spot);
+}
+.cardHot .qtyBtn:hover {
+  background: var(--spot);
+  color: var(--ink);
+}
+.cardHot .qtyVal { color: #fff; }
+
+/* urgency tag */
+.urgencyTag {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  background: var(--err);
+  color: #fff;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(8px, 1.2vw, 10px);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 5px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 3;
+}
+
+.urgencyDot {
+  font-size: 6px;
+  animation: blink 1s step-end infinite;
+}
+
+.cardTag {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--spot);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(8px, 1.3vw, 10px);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 4px 10px;
+  margin-bottom: 14px;
+  align-self: flex-start;
+}
+
+.cardName {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(28px, 5vw, 44px);
+  letter-spacing: .04em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.cardDesc {
+  font-size: clamp(11px, 1.6vw, 12px);
+  letter-spacing: .04em;
+  line-height: 1.7;
+  color: #777;
+  flex: 1;
+  margin-bottom: 18px;
+}
+
+/* ── PRICE with riso ghost ── */
+.cardPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.priceNum {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 8vw, 72px);
+  line-height: 1;
+  color: var(--ink);
+  position: relative;
+  z-index: 2;
+}
+
+.priceGhost {
+  position: absolute;
+  left: 5px;
+  top: 4px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 8vw, 72px);
+  line-height: 1;
+  color: var(--spot);
+  opacity: .15;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.priceCur {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(14px, 2vw, 18px);
+  letter-spacing: .1em;
+  color: #999;
+  font-weight: 700;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── CARD BUY BUTTON ── */
+.cardBtn {
+  display: block;
+  text-align: center;
+  margin-top: 4px;
+  padding: 13px 0;
+  background: var(--spot);
+  color: var(--ink);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(14px, 2.2vw, 17px);
+  letter-spacing: .16em;
+  text-decoration: none;
+  font-weight: 700;
+  border: 3px solid var(--spot);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .12s, box-shadow .12s;
+}
+.cardBtn:hover {
+  transform: translate(-2px,-2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.cardBtn:active {
+  transform: translate(1px,1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* Hot card button stays same */
+.cardHot .cardBtn {
+  background: var(--spot);
+  color: var(--ink);
+  border-color: var(--spot);
+  box-shadow: 4px 4px 0 rgba(189,255,0,.25);
+}
+
+/* ── MAIN CTA BLOCK ── */
+.mainCta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(36px, 6vw, 56px) var(--pad) clamp(20px, 3vw, 28px);
+}
+
+.mainBtn {
+  display: inline-block;
+  background: var(--spot);
+  color: var(--ink);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(20px, 3.5vw, 30px);
+  letter-spacing: .16em;
+  text-decoration: none;
+  padding: 20px 56px;
+  box-shadow: 8px 8px 0 var(--ink);
+  transition: transform .12s, box-shadow .12s;
+  font-weight: 700;
+}
+.mainBtn:hover {
+  transform: translate(-3px,-3px);
+  box-shadow: 11px 11px 0 var(--ink);
+}
+.mainBtn:active {
+  transform: translate(2px,2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.mainSub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(9px, 1.4vw, 11px);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #888;
+  text-align: center;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 600px) {
+  .head { padding: 24px var(--pad); }
+  .title { font-size: clamp(40px, 12vw, 72px); }
+  .titleGhost { font-size: clamp(40px, 12vw, 72px); }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .card { padding: 14px 12px; }
+  .cardName { font-size: clamp(18px, 5vw, 28px); }
+  .priceNum { font-size: clamp(32px, 10vw, 48px); }
+  .priceGhost { font-size: clamp(32px, 10vw, 48px); }
+  .qtyBtn { width: 38px; height: 38px; }
+  .lockedContent { padding: 10px 16px; }
+  .lockedText { font-size: clamp(11px, 3vw, 14px); }
+}
